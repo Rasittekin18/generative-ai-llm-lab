@@ -1,0 +1,38 @@
+# Örnek Teknik Servis & Hata Kodu Kılavuzu: Yoğuşmalı Kombi F28 / E01 Ateşleme Arızası
+
+## 1. Hata Tanımı: F28 / E01 (Ateşleme Başarısızlığı)
+Cihaz 3 kez ateşleme denemesi yapmasına rağmen brülörde alev algılanamadığında güvenlik kilitlemesine geçer ve ekranda F28 veya E01 hata kodu yanıp söner.
+
+## 2. Güvenlik Uyarıları
+- Ortamda KESİNLİKLE gaz kokusu varsa cihaza dokunmayın, elektrik düğmelerine basmayın, pencereleri açın, daire ana gaz vanasını kapatın ve 187 Doğal Gaz Acil hattını arayın.
+- Yanma odası kapağını yetkili servis dışında açmayın.
+- Yalnızca harici gaz vanası, su basıncı manometresi, sigorta/fiş yönü ve reset düğmesi kontrolleri kullanıcı tarafından güvenle yapılabilir.
+
+## 3. Olası Kök Nedenler ve Ayırıcı Kontroller
+1. **Daire veya Cihaz Altı Gaz Vanasının Kapalı Olması (Çok Sık):**
+   - Kontrol: Kombi altındaki sarı gaz vanası boruya paralel (açık) konumda mı? Mutfaktaki ocak yanıyor mu?
+   - Çözüm: Vana kapalıysa boruya paralel hale getirin ve Reset tuşuna 3 saniye basılı tutun.
+2. **Gaz Sayacı / Ön Ödemeli Kart veya Bina Ana Kesintisi:**
+   - Kontrol: Mutfak ocağı da yanmıyorsa sorun cihazda değil daire/bina gaz akışındadır.
+3. **Yoğuşma Sifonu / Drenaj Tıkanıklığı (Kışın Sık):**
+   - Kontrol: Kombi altındaki beyaz/şeffaf yoğuşma tahliye hortumu kıvrılmış, donmuş veya tıkanmışsa su geri tepip ateşlemeyi kesebilir. Hortum ucunda su birikmesi veya tıkanıklık var mı?
+   - Çözüm: Tahliye hortumundaki kıvrılmayı veya tıkanıklığı temizleyin, cihazı resetleyin.
+4. **Elektrik Faz-Nötr Tersliği veya Topraklama Sorunu:**
+   - Kontrol: Fişli bir kombi ise ve prizde yakın zamanda işlem yapıldıysa, fişi 180 derece çevirip takmak iyonizasyon elektrodunun alevi algılamasını düzeltebilir.
+5. **İyonizasyon / Ateşleme Elektrodu Kirlenmesi veya Gaz Valfi Arızası (Servis Gerektirir):**
+   - Belirti: Gaz akışı var, ocak yanıyor, yoğuşma tahliyesi açık, reset sonrası brülörden "tık tık" kıvılcım sesi geliyor ama alev tutmuyor veya 2 saniye yanıp sönüyor.
+   - Çözüm: Yanma odası içi elektrot temizliği/değişimi veya gaz valfi ölçümü gerekir. Yetkili servis çağrılmalıdır.
+   - Parça Referansı: İyonizasyon / Ateşleme Elektrodu Grubu veya Gaz Armatürü (Gaz Valfi).
+
+---
+
+# Örnek Teknik Servis Özeti: Çamaşır Makinesi Sıkma Sırasında Aşırı Vurma / E18 Su Tahliye Hatası
+
+## 1. E18 / OE / 5E Su Tahliye Hatası
+- **İlk Güvenli Kontrol:** Makine fişini çekin. Ön alt sağ/sol köşedeki pompa kapağını açın, tahliye hortumundan suyu süzün ve pompa filtresinde bozuk para, toka, çorap parçası olup olmadığını kontrol edin.
+- **İleri Durum:** Filtre temizse ve pervane parmakla rahat dönmüyorsa tahliye pompası motoru sıkışmış veya yanmış olabilir (Parça: Tahliye Pompası Motoru).
+
+## 2. Sıkma Sırasında Aşırı Sarsıntı ve Vurma
+- **H1 - Dengesiz Yük veya Nakliye Cıvataları:** Tek büyük battaniye/halı gibi yükler veya yeni kurulumda sökülmemiş nakliye vidaları.
+- **H2 - Ayak Dengesizliği:** Makine çapraz köşelerden bastırıldığında sallanıyorsa ayar ayakları kilit somunu ile sabitlenmelidir.
+- **H3 - Amortisör veya Kazan Rulmanı Aşınması (Servis/Parça):** Kazan elle döndürülürken hırıltılı/uğultulu metal sürtme sesi geliyorsa rulman, kazan boşta aşırı yaylanıyorsa amortisör (ör. 100N amortisör çifti) yıpranmıştır.

@@ -48,6 +48,7 @@ Tüm projeler kendi alt klasörlerinde modüler yapısını, kaynak kodlarını 
 | 10 | **ReceiptGuard AI — Fiş, Fatura & Garanti Takip Ajanı** | Fiş, fatura ve garanti belgelerini yerel VLM/PDF okuyucuyla JSON'a çeviren; sayısal/tarihsel soruları salt-okunur SQLite ile, garanti/iade şartlarını ise Türkçe SBERT RAG indeksiyle yanıtlayan hibrit FastAPI + HTML web uygulaması. | FastAPI, Ollama (`qwen3:4b`, `qwen2.5vl:3b`), Türkçe SBERT, SQLite, FAISS/NumPy | [`/ReceiptGuard-AI`](./ReceiptGuard-AI) |
 | 11 | **WP-PC Pilot — WhatsApp Cep PC Kumandası & Antigravity MCP Ajanı *(🚧 Geliştirilmekte)*** | Ekstra uygulama veya ücretli API olmadan WhatsApp (*Kendime Mesaj*) üzerinden Windows PC'yi (ekran, dosya/klasör gezgini, pano, ses/medya, klavye, 2 adımlı onaylı komutlar) ve Antigravity/Gemini ajanlarını yöneten çift yönlü köprü + `stdio` TypeScript MCP sunucusu. | TypeScript, Node.js, MCP SDK, Baileys, Python, Google Antigravity SDK, Gemini API | [`/WP-PC-Pilot`](./WP-PC-Pilot) |
 | 12 | **SecondBrain Assistant — Kişisel İkinci Beyin & Öğrenme Asistanı** | YouTube videoları, web makaleleri ve düz metinlerden 3 aşamalı çoklu ajan hattıyla (`Ingestor → Gemini Synthesizer → Archivist`) Türkçe yapılandırılmış özet, aktif hatırlama tekrar kartları, uzun düzenlenmiş tam transkript, Obsidian uyumlu `.md` notları, not içi sohbet, ücretsiz YouTube RSS kanal takibi ve Telegram botu sunan FastAPI + SSE web uygulaması. | FastAPI, SSE, Google GenAI SDK (`gemini-3-flash-preview`), Pydantic v2, SQLite, `youtube-transcript-api`, `trafilatura`, Telegram Bot API | [`/SecondBrain-Assistant`](./SecondBrain-Assistant) |
+| 13 | **RepairCoach AI — Diferansiyel Ev & Cihaz Tamir Koçu *(🚧 Geliştirilmekte)*** | Tek seferde tahmin yürütmek yerine `LangGraph` `interrupt()` / `Command(resume=...)` döngüsüyle adım adım fiziksel eleme testleri yaptıran, güvenlik risklerini (`SafetyAssessment`) kilitleyen, yerel PDF kılavuzları (`ChromaDB`) + ücretsiz DuckDuckGo fallback kullanan multimodal (fotoğraf destekli) Gemini tamir koçu. | LangGraph, LangChain, Google Gemini (`flash-lite`/`flash`, Vision, `gemini-embedding-001`), ChromaDB, Pydantic v2, SQLite, DuckDuckGo, Streamlit | [`/RepairCoach-AI`](./RepairCoach-AI) |
 
 ---
 
@@ -115,6 +116,10 @@ npm install && npm run build && npm run start:bridge
 # Örnek: SecondBrain Assistant (Kişisel İkinci Beyin & Öğrenme Asistanı) Başlatma
 cd SecondBrain-Assistant
 python run.py --open-browser
+
+# Örnek: RepairCoach AI (Diferansiyel Ev & Cihaz Tamir Koçu — Geliştirilmekte) Başlatma
+cd RepairCoach-AI
+.\RepairCoachAI_Uygulamayi_Ac.vbs   # veya PowerShell: .\run_app.ps1
 ```
 
 ---

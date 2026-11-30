@@ -1,0 +1,11 @@
+[project]
+name = "repair-coach-ai"
+version = "1.0.0"
+description = "Interactive differential-diagnosis home and appliance repair coach powered by LangGraph, Corrective RAG, and Google Gemini."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
