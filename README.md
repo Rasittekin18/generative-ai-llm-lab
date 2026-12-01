@@ -49,6 +49,7 @@ Tüm projeler kendi alt klasörlerinde modüler yapısını, kaynak kodlarını 
 | 11 | **WP-PC Pilot — WhatsApp Cep PC Kumandası & Antigravity MCP Ajanı *(🚧 Geliştirilmekte)*** | Ekstra uygulama veya ücretli API olmadan WhatsApp (*Kendime Mesaj*) üzerinden Windows PC'yi (ekran, dosya/klasör gezgini, pano, ses/medya, klavye, 2 adımlı onaylı komutlar) ve Antigravity/Gemini ajanlarını yöneten çift yönlü köprü + `stdio` TypeScript MCP sunucusu. | TypeScript, Node.js, MCP SDK, Baileys, Python, Google Antigravity SDK, Gemini API | [`/WP-PC-Pilot`](./WP-PC-Pilot) |
 | 12 | **SecondBrain Assistant — Kişisel İkinci Beyin & Öğrenme Asistanı** | YouTube videoları, web makaleleri ve düz metinlerden 3 aşamalı çoklu ajan hattıyla (`Ingestor → Gemini Synthesizer → Archivist`) Türkçe yapılandırılmış özet, aktif hatırlama tekrar kartları, uzun düzenlenmiş tam transkript, Obsidian uyumlu `.md` notları, not içi sohbet, ücretsiz YouTube RSS kanal takibi ve Telegram botu sunan FastAPI + SSE web uygulaması. | FastAPI, SSE, Google GenAI SDK (`gemini-3-flash-preview`), Pydantic v2, SQLite, `youtube-transcript-api`, `trafilatura`, Telegram Bot API | [`/SecondBrain-Assistant`](./SecondBrain-Assistant) |
 | 13 | **RepairCoach AI — Diferansiyel Ev & Cihaz Tamir Koçu *(🚧 Geliştirilmekte)*** | Tek seferde tahmin yürütmek yerine `LangGraph` `interrupt()` / `Command(resume=...)` döngüsüyle adım adım fiziksel eleme testleri yaptıran, güvenlik risklerini (`SafetyAssessment`) kilitleyen, yerel PDF kılavuzları (`ChromaDB`) + ücretsiz DuckDuckGo fallback kullanan multimodal (fotoğraf destekli) Gemini tamir koçu. | LangGraph, LangChain, Google Gemini (`flash-lite`/`flash`, Vision, `gemini-embedding-001`), ChromaDB, Pydantic v2, SQLite, DuckDuckGo, Streamlit | [`/RepairCoach-AI`](./RepairCoach-AI) |
+| 14 | **DeepResearch AI — Akıllı Satın Alma & Karar Verme Ajanı *(🚧 Geliştirilmekte)*** | Doğal dildeki ürün/satın alma ihtiyaçlarını `Planner → Async Search/Scraping → TF-IDF RAG → Critic → Reporter` çok ajanlı boru hattıyla araştıran, çelişkileri denetleyen ve kaynak linkli karşılaştırma matrisi üreten FastAPI + SSE web uygulaması. | FastAPI, SSE, Groq / Gemini API, Pydantic v2, `ddgs`, `httpx`, `lxml`, `scikit-learn`, SQLite, `pytest` | [`/DeepResearch-AI`](./DeepResearch-AI) |
 
 ---
 
@@ -120,18 +121,22 @@ python run.py --open-browser
 # Örnek: RepairCoach AI (Diferansiyel Ev & Cihaz Tamir Koçu — Geliştirilmekte) Başlatma
 cd RepairCoach-AI
 .\RepairCoachAI_Uygulamayi_Ac.vbs   # veya PowerShell: .\run_app.ps1
+
+# Örnek: DeepResearch AI (Akıllı Satın Alma & Karar Verme Ajanı — Geliştirilmekte) Başlatma
+cd DeepResearch-AI
+.\DeepResearch_Baslat.bat           # veya: python launch_app.py
 ```
 
 ---
 
 ## 🛠️ Kullanılan Teknolojiler
 
-- **LLM Orkestrasyonu & Ajanlar:** LangChain, LangGraph, Google GenAI SDK (Gemini), Pydantic v2 Structured Outputs, MCP (Model Context Protocol), Google Antigravity SDK, n8n AI Agents, Ollama (`qwen3:4b`, `qwen2.5:3b`, `qwen2.5vl:3b`)
+- **LLM Orkestrasyonu & Ajanlar:** LangChain, LangGraph, Google GenAI SDK (Gemini), Groq API, Pydantic v2 Structured Outputs, MCP (Model Context Protocol), Google Antigravity SDK, n8n AI Agents, Ollama (`qwen3:4b`, `qwen2.5:3b`, `qwen2.5vl:3b`)
 - **Model Kütüphaneleri & Transformers:** Hugging Face Transformers, Accelerate, PEFT (Parameter-Efficient Fine-Tuning)
 - **Derin Öğrenme Çatısı:** PyTorch
-- **Vektör Veri Tabanları & Geri Çağırma (Retrieval):** FAISS, ChromaDB, Türkçe SBERT
+- **Vektör Veri Tabanları & Geri Çağırma (Retrieval):** FAISS, ChromaDB, Türkçe SBERT, `scikit-learn` (TF-IDF)
 - **Doğal Dil İşleme (NLP) & Ses:** NLTK, spaCy, Gensim, Faster-Whisper, BM25
-- **Arayüz, Otomasyon & Dağıtım:** FastAPI, TypeScript / Node.js, SQLite, PySide6 (Windows Masaüstü), Gradio, Streamlit, Telegram Bot API, WhatsApp (Baileys)
+- **Arayüz, Otomasyon & Dağıtım:** FastAPI, SSE, TypeScript / Node.js, SQLite, PySide6 (Windows Masaüstü), Gradio, Streamlit, Telegram Bot API, WhatsApp (Baileys), Docker
 
 ---
 
