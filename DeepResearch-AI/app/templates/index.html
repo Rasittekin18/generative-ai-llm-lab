@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepResearch AI — Akıllı Satın Alma & Karar Ajanı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-2">
+          Multi-Agent • Async RAG • Critic Fact-Check
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white">DeepResearch AI</h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Doğal dilde ihtiyacını yaz; ajanlar web'i tarasın, çelişkileri elesin ve kaynaklı karşılaştırma matrisi üretsin.
+        </p>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- Main Workspace -->
+      <main class="lg:col-span-3 space-y-6">
+        <!-- Search Box -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <form id="research-form" class="space-y-3">
+            <label for="query-input" class="block text-sm font-medium text-slate-300">Ne araştırmak istiyorsun?</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="query-input"
+                type="text"
+                required
+                minlength="3"
+                placeholder="Örn: 35.000 TL bütçeyle yazılım ve hafif oyun için sessiz, hafif laptop öner"
+                class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                id="submit-btn"
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 font-semibold text-sm text-white transition cursor-pointer"
+              >
+                Araştırmayı Başlat
+              </button>
+            </div>
+          </form>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button type="button" class="sample-btn text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+              35.000 TL bütçeyle yazılım için sessiz laptop
+            </button>
+            <button type="button" class="sample-btn text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+              Ev için 15.000 TL altı en iyi espresso makinesi
+            </button>
+            <button type="button" class="sample-btn text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+              Gürültü engellemeli kablosuz kulaklık karşılaştırması
+            </button>
+          </div>
+        </section>
+
+        <!-- Live Agent Steps -->
+        <section id="progress-panel" class="hidden bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-indigo-300 uppercase tracking-wider">Canlı Ajan Akışı</h2>
+            <span id="status-badge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">Çalışıyor</span>
+          </div>
+          <ul id="progress-log" class="space-y-2 text-sm text-slate-300"></ul>
+        </section>
+
+        <!-- Error Box -->
+        <section id="error-panel" class="hidden bg-rose-950/50 border border-rose-700/60 rounded-2xl p-4 text-rose-200 text-sm"></section>
+
+        <!-- Report Output -->
+        <section id="report-panel" class="hidden space-y-5"></section>
+      </main>
+
+      <!-- History Sidebar -->
+      <aside class="lg:col-span-1">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <h2 class="text-sm font-semibold text-slate-200 mb-3">Geçmiş Araştırmalar</h2>
+          <ul id="history-list" class="space-y-2 text-xs">
+            {% for item in history %}
+            <li>
+              <button
+                type="button"
+                onclick="loadHistory({{ item.id }})"
+                class="w-full text-left p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 transition"
+              >
+                <div class="font-medium text-slate-200 line-clamp-2">{{ item.query }}</div>
+                <div class="text-indigo-400 mt-1 truncate">Öneri: {{ item.winner }}</div>
+              </button>
+            </li>
+            {% else %}
+            <li class="text-slate-500">Henüz kayıtlı araştırma yok.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("research-form");
+    const input = document.getElementById("query-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const progressPanel = document.getElementById("progress-panel");
+    const progressLog = document.getElementById("progress-log");
+    const statusBadge = document.getElementById("status-badge");
+    const errorPanel = document.getElementById("error-panel");
+    const reportPanel = document.getElementById("report-panel");
+
+    let activeSource = null;
+
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.textContent.trim();
+        input.focus();
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+
+      if (activeSource) activeSource.close();
+      progressLog.innerHTML = "";
+      reportPanel.innerHTML = "";
+      reportPanel.classList.add("hidden");
+      errorPanel.classList.add("hidden");
+      progressPanel.classList.remove("hidden");
+      statusBadge.textContent = "Çalışıyor";
+      statusBadge.className = "text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300";
+      submitBtn.disabled = true;
+
+      const url = `/api/research/stream?query=${encodeURIComponent(query)}`;
+      activeSource = new EventSource(url);
+
+      activeSource.onmessage = (event) => {
+        const payload = JSON.parse(event.data);
+        if (payload.stage === "error") {
+          showError(payload.message);
+          finishStream(false);
+          return;
+        }
+        appendLog(payload.stage, payload.message);
+        if (payload.stage === "completed" && payload.data) {
+          renderReport(payload.data);
+          finishStream(true);
+          refreshHistory();
+        }
+      };
+
+      activeSource.onerror = () => {
+        showError("Bağlantı kesildi veya sunucu yanıt vermedi.");
+        finishStream(false);
+      };
+    });
+
+    function finishStream(success) {
+      if (activeSource) {
+        activeSource.close();
+        activeSource = null;
+      }
+      submitBtn.disabled = false;
+      statusBadge.textContent = success ? "Tamamlandı" : "Hata";
+      statusBadge.className = success
+        ? "text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300"
+        : "text-xs px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300";
+    }
+
+    function appendLog(stage, message) {
+      const li = document.createElement("li");
+      li.className = "flex items-start gap-2";
+      li.innerHTML = `<span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300 text-xs font-mono">${escapeHtml(stage)}</span><span>${escapeHtml(message)}</span>`;
+      progressLog.appendChild(li);
+    }
+
+    function showError(msg) {
+      errorPanel.textContent = msg;
+      errorPanel.classList.remove("hidden");
+    }
+
+    function renderReport(report) {
+      reportPanel.classList.remove("hidden");
+      const cardsHtml = (report.items || []).map((item) => {
+        const specs = Object.entries(item.key_specs || {})
+          .map(([k, v]) => `<div class="flex justify-between text-xs py-1 border-b border-slate-800/80"><span class="text-slate-400">${escapeHtml(k)}</span><span class="text-slate-200 font-medium">${escapeHtml(v)}</span></div>`)
+          .join("");
+        const pros = (item.pros || []).map((p) => `<li class="text-emerald-300">+ ${escapeHtml(p)}</li>`).join("");
+        const cons = (item.cons || []).map((c) => `<li class="text-rose-300">- ${escapeHtml(c)}</li>`).join("");
+        const links = (item.source_urls || []).map((u, i) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener" class="text-indigo-400 hover:underline">[Kaynak ${i + 1}]</a>`).join(" ");
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">${escapeHtml(item.name)}</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-bold">${item.value_score}/100</span>
+              </div>
+              <div class="text-sm text-amber-300 font-semibold mt-1">${escapeHtml(item.estimated_price)}</div>
+              <div class="mt-3">${specs}</div>
+              <ul class="mt-3 space-y-1 text-xs">${pros}</ul>
+              <ul class="mt-2 space-y-1 text-xs">${cons}</ul>
+            </div>
+            <div class="text-xs pt-2 border-t border-slate-800 flex flex-wrap gap-2">${links}</div>
+          </div>
+        `;
+      }).join("");
+
+      const caveatsHtml = (report.caveats || []).length
+        ? `<div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-xs text-slate-400"><strong class="text-slate-200">Notlar & Uyarılar:</strong> ${report.caveats.map(escapeHtml).join(" • ")}</div>`
+        : "";
+
+      reportPanel.innerHTML = `
+        <div class="bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-500/30 rounded-2xl p-5">
+          <div class="text-xs uppercase tracking-wider text-indigo-300 font-semibold">En İyi Öneri</div>
+          <div class="text-xl font-bold text-white mt-1">${escapeHtml(report.winner_recommendation)}</div>
+          <p class="text-sm text-slate-300 mt-2">${escapeHtml(report.summary)}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>
+        ${caveatsHtml}
+      `;
+    }
+
+    async function loadHistory(id) {
+      errorPanel.classList.add("hidden");
+      progressPanel.classList.add("hidden");
+      const res = await fetch(`/api/history/${id}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      input.value = data.query;
+      renderReport(data.report);
+    }
+
+    async function refreshHistory() {
+      const res = await fetch("/api/history");
+      if (!res.ok) return;
+      const items = await res.json();
+      const list = document.getElementById("history-list");
+      list.innerHTML = items.map((item) => `
+        <li>
+          <button type="button" onclick="loadHistory(${item.id})" class="w-full text-left p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 transition">
+            <div class="font-medium text-slate-200 line-clamp-2">${escapeHtml(item.query)}</div>
+            <div class="text-indigo-400 mt-1 truncate">Öneri: ${escapeHtml(item.winner)}</div>
+          </button>
+        </li>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
