@@ -50,6 +50,7 @@ Tüm projeler kendi alt klasörlerinde modüler yapısını, kaynak kodlarını 
 | 12 | **SecondBrain Assistant — Kişisel İkinci Beyin & Öğrenme Asistanı** | YouTube videoları, web makaleleri ve düz metinlerden 3 aşamalı çoklu ajan hattıyla (`Ingestor → Gemini Synthesizer → Archivist`) Türkçe yapılandırılmış özet, aktif hatırlama tekrar kartları, uzun düzenlenmiş tam transkript, Obsidian uyumlu `.md` notları, not içi sohbet, ücretsiz YouTube RSS kanal takibi ve Telegram botu sunan FastAPI + SSE web uygulaması. | FastAPI, SSE, Google GenAI SDK (`gemini-3-flash-preview`), Pydantic v2, SQLite, `youtube-transcript-api`, `trafilatura`, Telegram Bot API | [`/SecondBrain-Assistant`](./SecondBrain-Assistant) |
 | 13 | **RepairCoach AI — Diferansiyel Ev & Cihaz Tamir Koçu *(🚧 Geliştirilmekte)*** | Tek seferde tahmin yürütmek yerine `LangGraph` `interrupt()` / `Command(resume=...)` döngüsüyle adım adım fiziksel eleme testleri yaptıran, güvenlik risklerini (`SafetyAssessment`) kilitleyen, yerel PDF kılavuzları (`ChromaDB`) + ücretsiz DuckDuckGo fallback kullanan multimodal (fotoğraf destekli) Gemini tamir koçu. | LangGraph, LangChain, Google Gemini (`flash-lite`/`flash`, Vision, `gemini-embedding-001`), ChromaDB, Pydantic v2, SQLite, DuckDuckGo, Streamlit | [`/RepairCoach-AI`](./RepairCoach-AI) |
 | 14 | **DeepResearch AI — Akıllı Satın Alma & Karar Verme Ajanı *(🚧 Geliştirilmekte)*** | Doğal dildeki ürün/satın alma ihtiyaçlarını `Planner → Async Search/Scraping → TF-IDF RAG → Critic → Reporter` çok ajanlı boru hattıyla araştıran, çelişkileri denetleyen ve kaynak linkli karşılaştırma matrisi üreten FastAPI + SSE web uygulaması. | FastAPI, SSE, Groq / Gemini API, Pydantic v2, `ddgs`, `httpx`, `lxml`, `scikit-learn`, SQLite, `pytest` | [`/DeepResearch-AI`](./DeepResearch-AI) |
+| 15 | **ArchLens Studio — Kod Tabanı Mimari Görselleştirici & Ajan Akış Simülatörü** | Harici API anahtarı gerektirmeden yerel proje klasörlerini (Python AST, JS/TS import, FastAPI endpoint, Docker/Compose, `AGENTS.md`/`.claude/` yapıları) deterministik olarak tarayıp tıklanabilir sistem mimarisi çıkaran; kaynak kod önizlemesi ve adım adım Agentic Engineering akış simülasyonları (*Context Stack, Ralph Loop, MCP vs Skills, Multi-Agent Swarm*) sunan masaüstü/web aracı. | FastAPI, Next.js 15, TypeScript, React Flow (`@xyflow/react`), Tailwind CSS, Python AST, SQLite, Docker | [`/ArchLens-Studio`](./ArchLens-Studio) |
 
 ---
 
@@ -125,6 +126,10 @@ cd RepairCoach-AI
 # Örnek: DeepResearch AI (Akıllı Satın Alma & Karar Verme Ajanı — Geliştirilmekte) Başlatma
 cd DeepResearch-AI
 .\DeepResearch_Baslat.bat           # veya: python launch_app.py
+
+# Örnek: ArchLens Studio (Mimari Görselleştirici & Ajan Akış Simülatörü) Başlatma
+cd ArchLens-Studio
+.\ArchLens Studio.vbs               # veya Docker: .\scripts\start_windows.ps1
 ```
 
 ---
@@ -136,7 +141,7 @@ cd DeepResearch-AI
 - **Derin Öğrenme Çatısı:** PyTorch
 - **Vektör Veri Tabanları & Geri Çağırma (Retrieval):** FAISS, ChromaDB, Türkçe SBERT, `scikit-learn` (TF-IDF)
 - **Doğal Dil İşleme (NLP) & Ses:** NLTK, spaCy, Gensim, Faster-Whisper, BM25
-- **Arayüz, Otomasyon & Dağıtım:** FastAPI, SSE, TypeScript / Node.js, SQLite, PySide6 (Windows Masaüstü), Gradio, Streamlit, Telegram Bot API, WhatsApp (Baileys), Docker
+- **Arayüz, Otomasyon & Dağıtım:** FastAPI, SSE, Next.js / React Flow (`@xyflow/react`), TypeScript / Node.js, SQLite, Docker, PySide6 (Windows Masaüstü), Gradio, Streamlit, Telegram Bot API, WhatsApp (Baileys)
 
 ---
 

@@ -1,0 +1,12 @@
+services:
+  archlens:
+    build: .
+    container_name: archlens-studio
+    ports:
+      - "8000:8000"
+    volumes:
+      - archlens-db:/app/db
+    restart: unless-stopped
+
+volumes:
+  archlens-db:
