@@ -58,6 +58,9 @@ ReceiptGuard-AI/
 ├── config.py                # Pydantic Settings yapılandırması (.env desteği)
 ├── requirements.txt
 ├── pytest.ini
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
 ├── .env.example
 ├── core/
 │   ├── schemas.py           # Pydantic veri modelleri, kategori/tarih normalizasyonu, garanti bitiş hesabı
@@ -135,6 +138,13 @@ uvicorn app:app --host 127.0.0.1 --port 8000 --reload
 ```
 Tarayıcıdan **`http://127.0.0.1:8000`** adresini açın. İlk deneme için sağ üstteki **Örnek Veri Yükle** butonunu kullanabilirsiniz.
 
+### 4. Docker ile Tek Komutta Başlatma
+```bash
+docker compose up --build
+```
+- Uygulama **`http://127.0.0.1:8000`** adresinde ayağa kalkar; konteyner içinden host makinedeki Ollama servisine `http://host.docker.internal:11434` üzerinden otomatik bağlanır.
+- Yüklenen belgeler, SQLite veritabanı (`./data`) ve Hugging Face Türkçe SBERT önbelleği (`hf_cache`) kalıcı hacimlerde saklanır.
+
 ---
 
 ## 🧪 Testler ve Değerlendirme (Eval)
@@ -160,4 +170,5 @@ Projeyi bir sonraki aşamada aşağıdaki iyileştirmelerle genişletmek planlan
 - [ ] **Taranmış Çok Sayfalı PDF Desteği & Otomatik Döndürme:** Eğik/düşük ışıklı telefon fotoğrafları için OpenCV perspektif düzeltme ve kontrast ön işleme.
 - [ ] **Proaktif Garanti Uyarıları:** Bitiş tarihine 30 gün kalan garantiler için e-posta/Telegram bildirimi. *(CSV harcama raporu dışa aktarımı eklendi)*
 - [x] **Kullanıcı Düzenleme & Satır Bazlı Garanti Takibi:** Arşiv modalında belge alanlarını doğrudan düzenleme (`PUT /api/documents/{id}`) ve kalem bazlı garanti süresi tanımlama arayüzü.
-- [ ] **Çoklu Kullanıcı / Docker Paketlemesi:** `Dockerfile` + `docker-compose.yml` ile tek komutla kurulum.
+- [x] **Docker Paketlemesi:** `Dockerfile` + `docker-compose.yml` ile tek komutla kurulum ve kalıcı veri/önbellek hacimleri.
+- [ ] **Çoklu Kullanıcı Desteği:** Oturum bazlı kimlik doğrulama ve kullanıcı izolasyonu.

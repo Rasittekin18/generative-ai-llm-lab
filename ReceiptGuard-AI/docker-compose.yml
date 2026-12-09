@@ -1,0 +1,24 @@
+services:
+  receiptguard:
+    build: .
+    container_name: receiptguard-ai
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-ollama}"
+      VLM_PROVIDER: "${VLM_PROVIDER:-auto}"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
