@@ -119,6 +119,11 @@ copy .env.example .env
 ```powershell
 & "$env:LOCALAPPDATA\RepairCoachAI\venv\Scripts\python.exe" cli.py "Kombim F28 hatası veriyor, sıcak su gelmiyor"
 ```
+- **Docker:**
+```bash
+docker compose up --build
+```
+*(Konteyner `http://127.0.0.1:8501` üzerinde başlar; `.env` ve `./data` hacimlerini otomatik kullanır.)*
 
 ---
 

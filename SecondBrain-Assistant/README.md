@@ -157,6 +157,12 @@ cd SecondBrain-Assistant
 .\.venv\Scripts\python.exe run.py --open-browser
 ```
 
+### Docker ile Tek Komutta Başlatma
+```bash
+docker compose up --build
+```
+Uygulama **`http://127.0.0.1:8090`** adresinde açılır; `./data` (SQLite) ve `./notes` (Obsidian `.md`) klasörleri kalıcı hacim olarak bağlanır.
+
 ### Telegram Bot Komutları
 Bot çalışırken doğrudan YouTube linki, web makale URL'si veya en az 40 karakterlik düz metin gönderebilirsin. Linkin yanına eklediğin metin **özel odak isteği** olarak işlenir (ör. `https://youtu.be/... sadece kod örneklerini çıkar`).
 

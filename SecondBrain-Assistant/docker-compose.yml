@@ -1,0 +1,17 @@
+services:
+  secondbrain:
+    build: .
+    container_name: secondbrain-assistant
+    ports:
+      - "8090:8090"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8090"
+      NOTES_DIR: "./notes"
+    volumes:
+      - ./data:/app/data
+      - ./notes:/app/notes
+    restart: unless-stopped

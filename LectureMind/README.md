@@ -101,6 +101,12 @@ pip install -r requirements.txt
 python launch.py
 ```
 
+### 3. Docker ile Tek Komutta Başlatma
+```bash
+docker compose up --build
+```
+Konteyner içinde `ffmpeg` dahildir; uygulama **`http://127.0.0.1:8000`** adresinde başlar ve isteğe bağlı yerel Ollama servisine `host.docker.internal:11434` üzerinden bağlanır.
+
 ---
 
 ## ⚙️ İsteğe Bağlı LLM Ayarları (`.env`)

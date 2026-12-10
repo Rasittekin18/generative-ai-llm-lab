@@ -1,0 +1,20 @@
+services:
+  lecturemind:
+    build: .
+    container_name: lecturemind
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LECTUREMIND_OLLAMA_BASE_URL: "${LECTUREMIND_OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  hf_cache:

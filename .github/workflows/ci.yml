@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-req-suites:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - ReceiptGuard-AI
+          - DeepResearch-AI
+          - SecondBrain-Assistant
+          - RepairCoach-AI
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ${{ matrix.project }}/requirements.txt
+      - run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+      - run: pytest -v
+
+  archlens-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ArchLens-Studio/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install --upgrade pip
+          pip install fastapi "uvicorn[standard]" pydantic pyyaml pytest httpx
+      - run: pytest -v
+
+  archlens-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ArchLens-Studio/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ArchLens-Studio/frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  wp-pc-pilot-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: WP-PC-Pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: WP-PC-Pilot/package-lock.json
+      - run: npm ci
+      - run: npm run build
