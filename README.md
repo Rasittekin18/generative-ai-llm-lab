@@ -11,6 +11,7 @@
 ![n8n](https://img.shields.io/badge/n8n-AI%20Agents-EA4B71?logo=n8n&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-6C5CE7)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)
+[![CI](https://github.com/Rasittekin18/generative-ai-llm-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Rasittekin18/generative-ai-llm-lab/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/License-MIT-teal)
 
 <br/>

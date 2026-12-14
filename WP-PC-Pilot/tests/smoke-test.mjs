@@ -193,7 +193,11 @@ async function testMcpServer() {
 }
 
 await testSecurity();
-await testPcTools();
-await testPythonWorker();
+if (!process.env.CI && !process.argv.includes("--ci")) {
+  await testPcTools();
+  await testPythonWorker();
+} else {
+  console.log("⏭️  2-3/4 PC Tools ve Python Worker testleri CI ortamında atlandı (yalnızca güvenlik + MCP stdio).");
+}
 await testMcpServer();
 console.log("\n🎉 TÜM TESTLER BAŞARILI!");
