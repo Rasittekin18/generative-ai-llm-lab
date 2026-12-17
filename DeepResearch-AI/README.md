@@ -100,7 +100,12 @@ python -m pytest -v
 ```
 
 ```bash
-# Docker ile çalıştırma
+# Docker Compose ile tek komutta çalıştırma
+docker compose up --build
+```
+
+```bash
+# Veya doğrudan Docker ile çalıştırma
 docker build -t deepresearch-ai .
 docker run -p 8000:8000 --env-file .env deepresearch-ai
 ```
@@ -116,4 +121,4 @@ docker run -p 8000:8000 --env-file .env deepresearch-ai
 - [ ] JS ağırlıklı e-ticaret sayfaları için opsiyonel `Playwright` desteği
 - [ ] Araştırma raporlarını Markdown / PDF olarak dışa aktarma
 - [ ] Genişletilmiş LLM Eval metrikleri (Faithfulness, Latency & Token maliyet takibi)
-- [ ] Tek bir monorepo / alt proje yapısına tam entegrasyon ve CI/CD (GitHub Actions)
+- [x] Tek bir monorepo / alt proje yapısına tam entegrasyon ve CI/CD (GitHub Actions)
