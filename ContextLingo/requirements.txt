@@ -8,7 +8,7 @@ python-dotenv>=1.0.1
 
 # Yerel Hugging Face NLP (Bölüm 2 & 3 Modelleri)
 transformers>=4.40.0
-torch>=2.2.0
+torch>=2.15.0
 sentencepiece>=0.2.0
 
 # Masaüstü Uygulaması (Windows Her Uygulamada Çalışan Arayüz)
