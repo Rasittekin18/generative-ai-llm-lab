@@ -86,6 +86,7 @@ jobs:
           cache: npm
           cache-dependency-path: ArchLens-Studio/frontend/package-lock.json
       - run: npm ci
+      - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
 
