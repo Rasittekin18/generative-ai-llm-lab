@@ -12,7 +12,7 @@ pdfplumber>=0.11.0
 numpy>=1.26.0
 torch>=2.2.0
 transformers>=4.45.0
-faiss-cpu>=1.8.0; platform_system != "Windows" or python_version < "3.13"
+faiss-cpu>=1.16.1; platform_system != "Windows" or python_version < "3.13"
 google-generativeai>=0.8.0
 openai>=1.50.0
 reportlab>=4.2.0
