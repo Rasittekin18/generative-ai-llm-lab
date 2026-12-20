@@ -55,5 +55,9 @@ def test_every_project_directory_has_readme():
     ]
     assert len(project_dirs) >= 15
 
-    missing = [d.name for d in project_dirs if not (d / "README.md").exists()]
+    missing = [
+        d.name
+        for d in project_dirs
+        if not any(p.name == "README.md" for p in d.iterdir())
+    ]
     assert not missing, f"README.md eksik proje klasörleri: {missing}"
